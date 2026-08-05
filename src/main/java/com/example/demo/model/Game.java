@@ -116,4 +116,21 @@ public class Game {
     public void setFinalPrice(Double finalPrice) {
         this.finalPrice = finalPrice;
     }
+
+    // เพิ่ม Method นี้เพื่อให้ Thymeleaf ในหน้า list.html เรียก discountName ได้
+    public String getDiscountName() {
+        if (this.discountType == null) {
+            return "ไม่มีส่วนลด";
+        }
+        
+        switch (this.discountType.toUpperCase()) {
+            case "STUDENT":
+                return "ส่วนลดนักศึกษา (10%)";
+            case "SEASONAL":
+                return "ส่วนลดตามเทศกาล (20%)";
+            case "NONE":
+            default:
+                return "ไม่มีส่วนลด";
+        }
+    }
 }
